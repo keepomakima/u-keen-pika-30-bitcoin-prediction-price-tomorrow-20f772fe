@@ -44,6 +44,11 @@ ENTRY = (
 )
 
 
+OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+ENTRY_PATH = os.path.join(OUTPUT_DIR, ENTRY_FILENAME)
+
+
 def main() -> int:
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters,
     # counted as Unicode code points, and not only white space.
@@ -53,8 +58,8 @@ def main() -> int:
     if not ENTRY.strip():
         print("entry is only white space", file=sys.stderr)
         return 1
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(ENTRY_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
     return 0
 
